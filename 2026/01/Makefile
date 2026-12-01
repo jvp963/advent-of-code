@@ -1,21 +1,23 @@
 CC = gcc
-CFLAGS = -Wall -Wextra -g
+LIB_DIR = ../lib
+CFLAGS = -Wall -Wextra -g -I$(LIB_DIR)
 
 TARGET = 01
-OBJS = main.o jvp-common.o
+JVP_COMMON_OBJ = $(LIB_DIR)/jvp-common.o
+OBJS = main.o $(JVP_COMMON_OBJ)
 
 all: $(TARGET)
 
 $(TARGET): $(OBJS)
 	$(CC) $(CFLAGS) -o $(TARGET) $(OBJS)
 
-main.o: main.c jvp-common.h
+main.o: main.c ${LIB_DIR}/jvp-common.h
 	$(CC) $(CFLAGS) -c main.c
 
-jpv-common.o: jvp-common.c jvp-common.h
-	$(CC) $(CFLAGS) -c jvp-common.c
+$(JVP_COMMON_OBJ): $(LIB_DIR)/jvp-common.c $(LIB_DIR)/jvp-common.h
+	$(MAKE) -C $(LIB_DIR)
 
 clean:
-	rm -f $(OBJS) $(TARGET)
+	rm -f main.o $(TARGET)
 
 .PHONY: all clean
